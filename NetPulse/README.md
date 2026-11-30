@@ -4,9 +4,11 @@ A modular monolith FastAPI project for network-device monitoring. NetPulse exten
 
 ## Submission Evidence
 
-![NetPulse Hands-on 2 submission evidence](screenshots/submission-evidence.png)
+!<img width="1755" height="781" alt="screenshot-01 png" src="https://github.com/user-attachments/assets/f8d7416a-756f-44b0-b971-85b391fed059" />
 
-This one screenshot may combine `/docs`, Swagger results for two devices, one offline alert, the probe, async probe terminal output, pytest output, and the Git commit ID.
+!<img width="343" height="649" alt="new_registered_devices png" src="https://github.com/user-attachments/assets/e627b2eb-af4d-4d95-9c70-f1995e0b90ad" />
+
+The submission should include `/docs` for the summary and probe endpoints, Swagger results for two devices and the offline alert, the probe result, async probe terminal output, pytest output, and the Git commit ID.
 
 ## Run
 
