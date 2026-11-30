@@ -3,18 +3,9 @@
 A modular monolith FastAPI project for persistent network-device monitoring. NetPulse uses a SQLAlchemy repository backed by SQLite and preserves the same route and service contracts used in earlier labs.
 
 ## Submission Evidence
+!"C:\Users\pahardah\OneDrive - Cisco\Pictures\Screenshots\screenshot-01.png.png"
 
-Submission screenshots should be saved under [`screenshots/`](screenshots/) using these filenames:
-
-- `swagger-endpoints.png` - `/docs` showing all NetPulse endpoints
-- `persisted-devices-summary.png` - two devices and `/devices/summary`
-- `offline-alert.png` - one alert after the repeated offline PATCH
-- `restart-persistence.png` - devices and alerts after Uvicorn restart
-- `pytest-results.png` - passing pytest summary
-- `git-commit.png` - the Git commit
-
-Do not add `netpulse.db` to Git. The screenshots folder is currently waiting for the actual image files.
-
+!"C:\Users\pahardah\OneDrive - Cisco\Pictures\Screenshots\new_registered_devices.png.png"
 ## Run
 
 ```bash
