@@ -2,31 +2,18 @@
 
 A modular monolith FastAPI project for persistent network-device monitoring. NetPulse uses a SQLAlchemy repository backed by SQLite and preserves the same route and service contracts used in earlier labs.
 
-## Submission Screenshots
+## Submission Evidence
 
-Place lab evidence under [`screenshots/`](screenshots/) and display it from this README:
+Submission screenshots should be saved under [`screenshots/`](screenshots/) using these filenames:
 
-```markdown
-### Swagger API Documentation
-![Six NetPulse endpoints](screenshots/swagger-endpoints.png)
+- `swagger-endpoints.png` - `/docs` showing all NetPulse endpoints
+- `persisted-devices-summary.png` - two devices and `/devices/summary`
+- `offline-alert.png` - one alert after the repeated offline PATCH
+- `restart-persistence.png` - devices and alerts after Uvicorn restart
+- `pytest-results.png` - passing pytest summary
+- `git-commit.png` - the Git commit
 
-### Persistent Devices and Summary
-![Persisted devices and summary](screenshots/persisted-devices-summary.png)
-
-### Offline Alert
-![Exactly one offline alert](screenshots/offline-alert.png)
-
-### Data After Uvicorn Restart
-![Persisted data after restart](screenshots/restart-persistence.png)
-
-### Passing Tests
-![Pytest summary](screenshots/pytest-results.png)
-
-### Git Commit
-![NetPulse commit](screenshots/git-commit.png)
-```
-
-Do not add `netpulse.db` to Git. Submission screenshots should show `/docs`, two devices and summary, one alert after repeated PATCH, persistence after restart, passing pytest output, and the commit.
+Do not add `netpulse.db` to Git. The screenshots folder is currently waiting for the actual image files.
 
 ## Run
 
