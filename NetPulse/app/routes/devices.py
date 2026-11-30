@@ -1,9 +1,5 @@
-import asyncio
+from fastapi import APIRouter
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-
-from app.db.database import get_session
 from app.models import (
     AlertResponse,
     DeviceCreate,
@@ -11,18 +7,13 @@ from app.models import (
     DeviceSummary,
     StatusUpdate,
 )
-from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
-from app.services.device_service import (
-    DeviceAlreadyExistsError,
-    DeviceNotFoundError,
-    DeviceService,
-)
+from app.repositories.device_repository import InMemoryDeviceRepository
+from app.services.device_service import DeviceService
+from app.services.probe import simulate_device_probe
 
 router = APIRouter()
-
-
-def get_service(session: Session = Depends(get_session, scope="function")) -> DeviceService:
-    return DeviceService(SQLAlchemyDeviceRepository(session))
+repository = InMemoryDeviceRepository()
+service = DeviceService(repository)
 
 
 @router.get("/health")
@@ -30,76 +21,37 @@ def health():
     return {"status": "ok"}
 
 
-@router.post(
-    "/devices",
-    response_model=DeviceResponse,
-    status_code=201,
-    responses={409: {"description": "A device with this device_id already exists"}},
-)
-def register_device(
-    device: DeviceCreate,
-    service: DeviceService = Depends(get_service),
-):
-    try:
-        return service.register(device.model_dump())
-    except DeviceAlreadyExistsError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
+@router.post("/devices", response_model=DeviceResponse, status_code=201)
+def register_device(device: DeviceCreate):
+    return service.register(device.model_dump())
 
 
 @router.get("/devices", response_model=list[DeviceResponse])
-def list_devices(service: DeviceService = Depends(get_service)):
+def list_devices():
     return service.list()
 
 
 @router.get("/devices/summary", response_model=DeviceSummary)
-def devices_summary(service: DeviceService = Depends(get_service)):
-    devices = service.list()
-    return {
-        "total_devices": len(devices),
-        "online_count": sum(device["status"] == "online" for device in devices),
-        "offline_count": sum(device["status"] == "offline" for device in devices),
-        "device_types": sorted({device["device_type"] for device in devices}),
-    }
-
-
-@router.get(
-    "/devices/{device_id}",
-    response_model=DeviceResponse,
-    responses={404: {"description": "Device not found"}},
-)
-def get_device(device_id: str, service: DeviceService = Depends(get_service)):
-    try:
-        return service.get(device_id)
-    except DeviceNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-
-@router.patch(
-    "/devices/{device_id}/status",
-    response_model=DeviceResponse,
-    responses={404: {"description": "Device not found"}},
-)
-def update_status(
-    device_id: str,
-    update: StatusUpdate,
-    service: DeviceService = Depends(get_service),
-):
-    try:
-        return service.update_status(device_id, update.status)
-    except DeviceNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+def devices_summary():
+    return service.get_device_summary()
 
 
 @router.get("/devices/{device_id}/probe")
-async def probe_device(device_id: str, service: DeviceService = Depends(get_service)):
-    try:
-        service.get(device_id)
-    except DeviceNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    await asyncio.sleep(0.05)
-    return {"device_id": device_id, "simulated": True, "reachable": True}
+async def probe_device(device_id: str):
+    service.get(device_id)
+    return await simulate_device_probe(device_id)
+
+
+@router.get("/devices/{device_id}", response_model=DeviceResponse)
+def get_device(device_id: str):
+    return service.get(device_id)
+
+
+@router.patch("/devices/{device_id}/status", response_model=DeviceResponse)
+def update_status(device_id: str, update: StatusUpdate):
+    return service.update_status(device_id, update.status)
 
 
 @router.get("/alerts", response_model=list[AlertResponse])
-def list_alerts(service: DeviceService = Depends(get_service)):
-    return service.repository.list_alerts()
+def list_alerts():
+    return repository.list_alerts()

@@ -1,4 +1,5 @@
 from app.events import create_offline_alert
+from app.repositories.contracts import DeviceRepository
 
 
 class DeviceAlreadyExistsError(Exception):
@@ -10,7 +11,7 @@ class DeviceNotFoundError(Exception):
 
 
 class DeviceService:
-    def __init__(self, repository) -> None:
+    def __init__(self, repository: DeviceRepository) -> None:
         self.repository = repository
 
     def register(self, device: dict) -> dict:
@@ -28,6 +29,15 @@ class DeviceService:
         if device is None:
             raise DeviceNotFoundError(f"Device {device_id} not found")
         return device
+
+    def get_device_summary(self) -> dict:
+        devices = self.repository.list_devices()
+        return {
+            "total_devices": len(devices),
+            "online_count": sum(device["status"] == "online" for device in devices),
+            "offline_count": sum(device["status"] == "offline" for device in devices),
+            "device_types": sorted({device["device_type"] for device in devices}),
+        }
 
     def update_status(self, device_id: str, status: str) -> dict:
         device = self.repository.get_device(device_id)

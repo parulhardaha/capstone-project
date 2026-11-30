@@ -1,12 +1,12 @@
 # NetPulse
 
-A modular monolith FastAPI project for persistent network-device monitoring. NetPulse uses a SQLAlchemy repository backed by SQLite and preserves the same route and service contracts used in earlier labs.
+A modular monolith FastAPI project for network-device monitoring. NetPulse extends the Hands-on 1 in-memory application with typed repository composition, device summaries, centralized domain errors, and a simulated async probe.
 
 ## Submission Evidence
 
-![Screenshot 1](screenshots/screenshot-01.png)
+![NetPulse Hands-on 2 submission evidence](screenshots/submission-evidence.png)
 
-![New registered devices](screenshots/new_registered_devices.png)
+This one screenshot may combine `/docs`, Swagger results for two devices, one offline alert, the probe, async probe terminal output, pytest output, and the Git commit ID.
 
 ## Run
 
@@ -25,8 +25,8 @@ Open <http://127.0.0.1:8000/docs> for Swagger UI.
 python -m pytest -q
 ```
 
-Device and alert state is stored in `netpulse.db` and remains after a Uvicorn restart.
+Device and alert state is stored only in memory. The data resets whenever the Uvicorn application process restarts.
 
 ## Python Runtime
 
-FastAPI is the ASGI application framework, and Uvicorn is the ASGI server that runs it. ASGI supports asynchronous endpoints such as the simulated probe. The synchronous SQLAlchemy database lookups use `sync def` route handlers and a request-scoped SQLAlchemy session, so the small-lab database work does not block an async event loop. WSGI is the older synchronous interface primarily used by frameworks such as traditional Flask or Django configurations.
+FastAPI is the ASGI application framework, and Uvicorn is the ASGI server that runs it. ASGI supports asynchronous endpoints such as the simulated probe. The probe uses `asyncio.sleep()` and does not call a real network device or change device status or alerts.
