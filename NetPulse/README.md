@@ -3,9 +3,11 @@
 A modular monolith FastAPI project for persistent network-device monitoring. NetPulse uses a SQLAlchemy repository backed by SQLite and preserves the same route and service contracts used in earlier labs.
 
 ## Submission Evidence
-!"C:\Users\pahardah\OneDrive - Cisco\Pictures\Screenshots\screenshot-01.png"
 
-!"C:\Users\pahardah\OneDrive - Cisco\Pictures\Screenshots\new_registered_devices.png"
+![Screenshot 1](screenshots/screenshot-01.png)
+
+![New registered devices](screenshots/new_registered_devices.png)
+
 ## Run
 
 ```bash
